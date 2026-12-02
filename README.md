@@ -4,31 +4,31 @@ Simulador en Python para el **Problema 2: Repartir un fichero** del modelo de ex
 
 Tiene dos partes:
 
-1. **`bloques.py`** parte un fichero en bloques de tamaño fijo y guarda varias copias de cada uno en máquinas distintas, como hace HDFS. Hace las cuentas del examen y además lo hace **de verdad**: reparte un fichero en carpetas que hacen de máquinas, apaga algunas y comprueba si se puede recomponer.
-2. **`quorum.py`** comprueba la regla **W + R > N** para leer siempre el último dato. La comprueba de dos formas: con la fórmula y probando todas las combinaciones de máquinas posibles.
+1. **`bloques.py`** parte un fichero en bloques de tamano fijo y guarda varias copias de cada uno en maquinas distintas, como hace HDFS. Hace las cuentas del examen y ademas lo hace **de verdad**: reparte un fichero en carpetas que hacen de maquinas, apaga algunas y comprueba si se puede recomponer.
+2. **`quorum.py`** comprueba la regla **W + R > N** para leer siempre el ultimo dato. La comprueba de dos formas: con la formula y probando todas las combinaciones de maquinas posibles.
 
-## Un poco de teoría
+## Un poco de teoria
 
 ### Bloques y copias
 
-- **Número de bloques:** `tamaño del fichero / tamaño de bloque`, redondeando hacia arriba.
-- **Último bloque:** `fichero - (bloques - 1) x bloque`. Solo ocupa lo que mide, no un bloque entero.
-- **Disco total:** `fichero x número de copias`.
-- Cada copia de un bloque va en una **máquina distinta**. Con 3 copias se pueden perder 2 máquinas cualesquiera sin perder datos.
+- **Numero de bloques:** `tamano del fichero / tamano de bloque`, redondeando hacia arriba.
+- **Ultimo bloque:** `fichero - (bloques - 1) x bloque`. Solo ocupa lo que mide, no un bloque entero.
+- **Disco total:** `fichero x numero de copias`.
+- Cada copia de un bloque va en una **maquina distinta**. Con 3 copias se pueden perder 2 maquinas cualesquiera sin perder datos.
 
 ### La regla W + R > N
 
-| Letra | Qué es |
+| Letra | Que es |
 |---|---|
-| N | En cuántas máquinas está copiado el dato |
-| W | En cuántas se apunta cada cambio antes de darlo por bueno |
-| R | A cuántas se pregunta al leer (gana la versión más nueva) |
+| N | En cuantas maquinas esta copiado el dato |
+| W | En cuantas se apunta cada cambio antes de darlo por bueno |
+| R | A cuantas se pregunta al leer (gana la version mas nueva) |
 
-Si **W + R > N**, las máquinas que tienen el cambio y las que se leen coinciden al menos en una, así que **siempre se lee lo último**. Al escribir se aguantan **N - W** máquinas apagadas. Es un equilibrio: cuanto más alto es W, más seguro es lo que se lee, pero menos máquinas apagadas se aguantan al escribir.
+Si **W + R > N**, las maquinas que tienen el cambio y las que se leen coinciden al menos en una, asi que **siempre se lee lo ultimo**. Al escribir se aguantan **N - W** maquinas apagadas. Es un equilibrio: cuanto mas alto es W, mas seguro es lo que se lee, pero menos maquinas apagadas se aguantan al escribir.
 
-## Cómo usarlo
+## Como usarlo
 
-Necesitas Python 3.9 o superior. No hay que instalar nada más.
+Necesitas Python 3.9 o superior. No hay que instalar nada mas.
 
 ```bash
 python bloques.py calcular
@@ -39,10 +39,10 @@ python quorum.py --n 5 --todas
 python quorum.py --demo
 ```
 
-- `bloques.py calcular`: las cuentas del examen (600 MB, bloques de 128 MB, 3 copias), o las tuyas si cambias los números.
-- `bloques.py demo`: parte un fichero real en 4 "máquinas".
+- `bloques.py calcular`: las cuentas del examen (600 MB, bloques de 128 MB, 3 copias), o las tuyas si cambias los numeros.
+- `bloques.py demo`: parte un fichero real en 4 "maquinas".
 - `quorum.py`: la tabla del examen (N = 3). Con `--n 5 --todas` muestra todas las combinaciones para N = 5.
-- `quorum.py --demo`: simulación paso a paso.
+- `quorum.py --demo`: simulacion paso a paso.
 
 ### Las cuentas del examen
 
@@ -51,23 +51,23 @@ Fichero de 600 MB, bloques de 128 MB, 3 copias
 
 a) 600 / 128 = 4,69 -> 5 bloques (hacia arriba)
    4 llenos: 4 x 128 = 512 MB
-   Último: 600 - 512 = 88 MB
+   Ultimo: 600 - 512 = 88 MB
 b) Disco total: 600 x 3 = 1.800 MB  (5 bloques x 3 copias = 15 copias de bloque)
 ```
 
 ### La tabla W/R del examen
 
 ```text
-  W   R   W + R           ¿Lo último?   Apagadas al escribir  Comprobado
+  W   R   W + R           Lo ultimo?    Apagadas al escribir  Comprobado
 ------------------------------------------------------------------------
   1   1   2 (no supera 3) No            3 - 1 = 2             ok
-  2   2   4 (supera 3)    Sí            3 - 2 = 1             ok
-  3   1   4 (supera 3)    Sí            3 - 3 = 0             ok
+  2   2   4 (supera 3)    Si            3 - 2 = 1             ok
+  3   1   4 (supera 3)    Si            3 - 3 = 0             ok
 ```
 
 ### La demo con un fichero real
 
-Para que vaya rápido, la demo usa la misma proporción pero en pequeño: 600 KB en bloques de 128 KB. Crea la carpeta `demo_cluster/` con las carpetas `nodo0` a `nodo3`:
+Para que vaya rapido, la demo usa la misma proporcion pero en pequeno: 600 KB en bloques de 128 KB. Crea la carpeta `demo_cluster/` con las carpetas `nodo0` a `nodo3`:
 
 ```text
   ventas.bin.blk000  128 KB  ->  nodo0, nodo1, nodo2
@@ -80,7 +80,7 @@ Apagadas: nodo0, nodo1           -> se recompone bien
 Apagadas: nodo0, nodo1, nodo2    -> NO se puede: ventas.bin.blk000 ...
 ```
 
-Cada bloque se comprueba con un resumen SHA-256, así que si una copia se estropea, el programa lo detecta.
+Cada bloque se comprueba con un resumen SHA-256, asi que si una copia se estropea, el programa lo detecta.
 
 ## Pruebas
 
@@ -88,14 +88,14 @@ Cada bloque se comprueba con un resumen SHA-256, así que si una copia se estrop
 python -m unittest discover -s tests -v
 ```
 
-Comprueban los números del examen y que la fórmula W + R > N coincide con la prueba de todas las combinaciones para N de 1 a 5. También parten y recomponen un fichero de verdad.
+Comprueban los numeros del examen y que la formula W + R > N coincide con la prueba de todas las combinaciones para N de 1 a 5. Tambien parten y recomponen un fichero de verdad.
 
 ## Estructura
 
 - `bloques.py`: bloques, copias y demo con un fichero real.
-- `quorum.py`: regla W + R > N y simulación.
-- `tests/test_reparto.py`: pruebas con los números del examen.
-- `requirements.txt`: vacío, porque solo usa la librería estándar.
+- `quorum.py`: regla W + R > N y simulacion.
+- `tests/test_reparto.py`: pruebas con los numeros del examen.
+- `requirements.txt`: vacio, porque solo usa la libreria estandar.
 - `README.md`: este documento.
 
 ## Autor

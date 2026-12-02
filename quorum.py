@@ -1,16 +1,16 @@
-"""Leer y escribir un dato que está copiado en N máquinas: la regla W + R > N.
+"""Leer y escribir un dato que esta copiado en N maquinas: la regla W + R > N.
 
-  N = en cuántas máquinas está el dato
-  W = en cuántas se apunta cada cambio antes de darlo por bueno
-  R = a cuántas se pregunta al leer (se queda con la versión más nueva)
+  N = en cuantas maquinas esta el dato
+  W = en cuantas se apunta cada cambio antes de darlo por bueno
+  R = a cuantas se pregunta al leer (se queda con la version mas nueva)
 
-Si W + R > N, las máquinas que escribieron y las que se leen coinciden al menos
-en una, así que siempre se lee lo último. Al escribir se aguantan N - W apagadas.
+Si W + R > N, las maquinas que escribieron y las que se leen coinciden al menos
+en una, asi que siempre se lee lo ultimo. Al escribir se aguantan N - W apagadas.
 
 Uso:
     python quorum.py                 # la tabla del examen (N = 3)
     python quorum.py --n 5 --todas   # todas las combinaciones para N = 5
-    python quorum.py --demo          # simulación paso a paso
+    python quorum.py --demo          # simulacion paso a paso
 """
 
 import argparse
@@ -31,9 +31,9 @@ def apagadas_al_leer(n: int, r: int) -> int:
 
 
 def comprobar_a_lo_bruto(n: int, w: int, r: int) -> bool:
-    """Prueba TODAS las formas de elegir W máquinas para escribir y R para leer.
+    """Prueba TODAS las formas de elegir W maquinas para escribir y R para leer.
 
-    Devuelve True si en todas ellas coinciden en al menos una máquina, es decir,
+    Devuelve True si en todas ellas coinciden en al menos una maquina, es decir,
     si nunca se puede leer un dato viejo. Sirve para comprobar la regla sin fiarse de ella.
     """
     maquinas = range(n)
@@ -42,13 +42,13 @@ def comprobar_a_lo_bruto(n: int, w: int, r: int) -> bool:
                for lee in combinations(maquinas, r))
 
 
-# ------------------------------------------------------------ simulación
+# ------------------------------------------------------------ simulacion
 class EscrituraFallida(Exception):
     pass
 
 
 class Cluster:
-    """N máquinas que guardan (versión, valor) de un mismo dato."""
+    """N maquinas que guardan (version, valor) de un mismo dato."""
 
     def __init__(self, n: int):
         self.n = n
@@ -68,10 +68,10 @@ class Cluster:
         return [m for m in range(self.n) if self.encendida[m]]
 
     def escribir(self, valor, w: int) -> list:
-        """Apunta el cambio en las W primeras máquinas encendidas."""
+        """Apunta el cambio en las W primeras maquinas encendidas."""
         vivas = self.vivas()
         if len(vivas) < w:
-            raise EscrituraFallida(f"Hacen falta {w} máquinas encendidas y solo hay {len(vivas)}")
+            raise EscrituraFallida(f"Hacen falta {w} maquinas encendidas y solo hay {len(vivas)}")
         self.version += 1
         destino = vivas[:w]
         for m in destino:
@@ -79,14 +79,14 @@ class Cluster:
         return destino
 
     def leer(self, r: int, desde_el_final: bool = True):
-        """Pregunta a R máquinas encendidas y se queda con la versión más nueva.
+        """Pregunta a R maquinas encendidas y se queda con la version mas nueva.
 
-        Por defecto pregunta a las últimas, que es el peor caso: las que menos
+        Por defecto pregunta a las ultimas, que es el peor caso: las que menos
         probabilidad tienen de haber recibido el cambio.
         """
         vivas = self.vivas()
         if len(vivas) < r:
-            raise EscrituraFallida(f"Hacen falta {r} máquinas encendidas para leer y solo hay {len(vivas)}")
+            raise EscrituraFallida(f"Hacen falta {r} maquinas encendidas para leer y solo hay {len(vivas)}")
         origen = vivas[-r:] if desde_el_final else vivas[:r]
         version, valor = max(self.datos[m] for m in origen)
         return valor, origen
@@ -97,30 +97,30 @@ FILAS_EXAMEN = [(1, 1), (2, 2), (3, 1)]
 
 
 def tabla(n: int, filas) -> str:
-    cab = f"{'W':>3}{'R':>4}   {'W + R':<16}{'¿Lo último?':<14}{'Apagadas al escribir':<22}{'Comprobado':<10}"
-    lineas = [f"N = {n} máquinas", "", cab, "-" * len(cab)]
+    cab = f"{'W':>3}{'R':>4}   {'W + R':<16}{'Lo ultimo?':<14}{'Apagadas al escribir':<22}{'Comprobado':<10}"
+    lineas = [f"N = {n} maquinas", "", cab, "-" * len(cab)]
     for w, r in filas:
         supera = "supera" if w + r > n else "no supera"
-        ultimo = "Sí" if lee_siempre_lo_ultimo(n, w, r) else "No"
-        bruto = "ok" if comprobar_a_lo_bruto(n, w, r) == lee_siempre_lo_ultimo(n, w, r) else "¡FALLA!"
+        ultimo = "Si" if lee_siempre_lo_ultimo(n, w, r) else "No"
+        bruto = "ok" if comprobar_a_lo_bruto(n, w, r) == lee_siempre_lo_ultimo(n, w, r) else "FALLA!"
         lineas.append(f"{w:>3}{r:>4}   {f'{w + r} ({supera} {n})':<16}{ultimo:<14}"
                       f"{f'{n} - {w} = {apagadas_al_escribir(n, w)}':<22}{bruto:<10}")
-    lineas += ["", "Regla: se lee siempre lo último si W + R > N; al escribir se aguantan N - W apagadas.",
-               "'Comprobado' = probadas todas las combinaciones de máquinas posibles."]
+    lineas += ["", "Regla: se lee siempre lo ultimo si W + R > N; al escribir se aguantan N - W apagadas.",
+               "'Comprobado' = probadas todas las combinaciones de maquinas posibles."]
     return "\n".join(lineas)
 
 
 def demo() -> None:
-    print("Simulación con N = 3. Se escribe en las primeras máquinas y se lee de las últimas.\n")
+    print("Simulacion con N = 3. Se escribe en las primeras maquinas y se lee de las ultimas.\n")
     for w, r in FILAS_EXAMEN:
         c = Cluster(3)
-        c.escribir("dirección vieja", w=3)
-        escritas = c.escribir("dirección NUEVA", w=w)
+        c.escribir("direccion vieja", w=3)
+        escritas = c.escribir("direccion NUEVA", w=w)
         valor, leidas = c.leer(r)
-        marca = "OK" if valor == "dirección NUEVA" else "MAL (dato viejo)"
+        marca = "OK" if valor == "direccion NUEVA" else "MAL (dato viejo)"
         print(f"W={w}, R={r}: cambio apuntado en {escritas}, se lee de {leidas} -> '{valor}' {marca}")
 
-    print("\n¿Qué pasa si se apagan máquinas al escribir?")
+    print("\nQue pasa si se apagan maquinas al escribir?")
     for w in (1, 2, 3):
         c = Cluster(3)
         c.apagar(0, 1)  # dos apagadas
@@ -133,9 +133,9 @@ def demo() -> None:
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description="Regla W + R > N")
-    p.add_argument("--n", type=int, default=3, help="máquinas con el dato (3)")
+    p.add_argument("--n", type=int, default=3, help="maquinas con el dato (3)")
     p.add_argument("--todas", action="store_true", help="todas las combinaciones de W y R")
-    p.add_argument("--demo", action="store_true", help="simulación paso a paso")
+    p.add_argument("--demo", action="store_true", help="simulacion paso a paso")
     a = p.parse_args(argv)
     if a.demo:
         demo()
