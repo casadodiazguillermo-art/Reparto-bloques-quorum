@@ -96,3 +96,8 @@ reparto-bloques-quorum/
 ├── requirements.txt       # vacío: solo usa la librería estándar
 └── README.md
 ```
+
+## Autor
+
+**Guillermo Casado Diaz**, estudiante de Herramientas de Almacenamiento Big Data (2026-27)  
+[LinkedIn](https://www.linkedin.com/in/guillermocasadodiaz)
