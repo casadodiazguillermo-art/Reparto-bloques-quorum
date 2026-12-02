@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+# carpeta que crea "python bloques.py demo"
+demo_cluster/
