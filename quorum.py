@@ -5,7 +5,7 @@
   R = a cuántas se pregunta al leer (se queda con la versión más nueva)
 
 Si W + R > N, las máquinas que escribieron y las que se leen coinciden al menos
-en una, así que siempre se lee lo último. Al escribir se aguantan N − W apagadas.
+en una, así que siempre se lee lo último. Al escribir se aguantan N - W apagadas.
 
 Uso:
     python quorum.py                 # la tabla del examen (N = 3)
@@ -104,8 +104,8 @@ def tabla(n: int, filas) -> str:
         ultimo = "Sí" if lee_siempre_lo_ultimo(n, w, r) else "No"
         bruto = "ok" if comprobar_a_lo_bruto(n, w, r) == lee_siempre_lo_ultimo(n, w, r) else "¡FALLA!"
         lineas.append(f"{w:>3}{r:>4}   {f'{w + r} ({supera} {n})':<16}{ultimo:<14}"
-                      f"{f'{n} − {w} = {apagadas_al_escribir(n, w)}':<22}{bruto:<10}")
-    lineas += ["", "Regla: se lee siempre lo último si W + R > N; al escribir se aguantan N − W apagadas.",
+                      f"{f'{n} - {w} = {apagadas_al_escribir(n, w)}':<22}{bruto:<10}")
+    lineas += ["", "Regla: se lee siempre lo último si W + R > N; al escribir se aguantan N - W apagadas.",
                "'Comprobado' = probadas todas las combinaciones de máquinas posibles."]
     return "\n".join(lineas)
 
@@ -117,8 +117,8 @@ def demo() -> None:
         c.escribir("dirección vieja", w=3)
         escritas = c.escribir("dirección NUEVA", w=w)
         valor, leidas = c.leer(r)
-        marca = "✓" if valor == "dirección NUEVA" else "✗ dato viejo"
-        print(f"W={w}, R={r}: cambio apuntado en {escritas}, se lee de {leidas} → '{valor}' {marca}")
+        marca = "OK" if valor == "dirección NUEVA" else "MAL (dato viejo)"
+        print(f"W={w}, R={r}: cambio apuntado en {escritas}, se lee de {leidas} -> '{valor}' {marca}")
 
     print("\n¿Qué pasa si se apagan máquinas al escribir?")
     for w in (1, 2, 3):
@@ -126,9 +126,9 @@ def demo() -> None:
         c.apagar(0, 1)  # dos apagadas
         try:
             c.escribir("x", w=w)
-            print(f"W={w} con 2 apagadas → se escribe")
+            print(f"W={w} con 2 apagadas -> se escribe")
         except EscrituraFallida as e:
-            print(f"W={w} con 2 apagadas → falla: {e}")
+            print(f"W={w} con 2 apagadas -> falla: {e}")
 
 
 def main(argv=None) -> None:

@@ -31,7 +31,7 @@ def calcular_bloques(tamano: float, bloque: float) -> list:
 
 
 def disco_total(tamano: float, copias: int) -> float:
-    """El último bloque solo ocupa lo que mide, así que basta con tamaño × copias."""
+    """El último bloque solo ocupa lo que mide, así que basta con tamaño x copias."""
     return tamano * copias
 
 
@@ -116,11 +116,11 @@ def informe_calculo(tamano: float, bloque: float, copias: int, unidad: str = "MB
     return "\n".join([
         f"Fichero de {_num(tamano)} {unidad}, bloques de {_num(bloque)} {unidad}, {copias} copias",
         "",
-        f"a) {_num(tamano)} ÷ {_num(bloque)} = {_num(round(tamano / bloque, 2))} → {n} bloques (hacia arriba)",
-        f"   {n - 1} llenos: {n - 1} × {_num(bloque)} = {_num(llenos)} {unidad}",
-        f"   Último: {_num(tamano)} − {_num(llenos)} = {_num(tamanos[-1])} {unidad}",
-        f"b) Disco total: {_num(tamano)} × {copias} = {_num(disco_total(tamano, copias))} {unidad}"
-        f"  ({n} bloques × {copias} copias = {n * copias} copias de bloque)",
+        f"a) {_num(tamano)} / {_num(bloque)} = {_num(round(tamano / bloque, 2))} -> {n} bloques (hacia arriba)",
+        f"   {n - 1} llenos: {n - 1} x {_num(bloque)} = {_num(llenos)} {unidad}",
+        f"   Último: {_num(tamano)} - {_num(llenos)} = {_num(tamanos[-1])} {unidad}",
+        f"b) Disco total: {_num(tamano)} x {copias} = {_num(disco_total(tamano, copias))} {unidad}"
+        f"  ({n} bloques x {copias} copias = {n * copias} copias de bloque)",
     ])
 
 
@@ -139,18 +139,18 @@ def demo(carpeta="demo_cluster", nodos=4, copias=3) -> None:
     print(f"\nReparto real en {nodos} máquinas (carpeta {carpeta / 'cluster'}):")
     for b in man["bloques"]:
         sitio = ", ".join(f"nodo{n}" for n in b["nodos"])
-        print(f"  {b['nombre']:<16} {b['bytes'] // 1024:>4} KB  →  {sitio}")
+        print(f"  {b['nombre']:<16} {b['bytes'] // 1024:>4} KB  ->  {sitio}")
 
     ocupado = sum(f.stat().st_size for f in (carpeta / "cluster").rglob("*.blk*"))
-    print(f"\nEspacio ocupado en las máquinas: {_num(ocupado // 1024)} KB (600 × {copias})")
+    print(f"\nEspacio ocupado en las máquinas: {_num(ocupado // 1024)} KB (600 x {copias})")
 
     for apagados in [(), (0,), (0, 1), (0, 1, 2)]:
         texto = ", ".join(f"nodo{n}" for n in apagados) or "ninguna"
         try:
             recomponer(carpeta / "cluster", carpeta / "recompuesto.bin", apagados)
-            print(f"Apagadas: {texto:<22} → se recompone bien")
+            print(f"Apagadas: {texto:<22} -> se recompone bien")
         except BloquePerdido as e:
-            print(f"Apagadas: {texto:<22} → NO se puede: {e}")
+            print(f"Apagadas: {texto:<22} -> NO se puede: {e}")
     print(f"\nCon {copias} copias, cualquier combinación de {copias - 1} máquinas apagadas es segura.")
 
 
