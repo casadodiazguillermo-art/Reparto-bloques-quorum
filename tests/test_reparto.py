@@ -1,4 +1,4 @@
-"""Pruebas con los numeros del Problema 2 del examen."""
+"""Pruebas con los números del Problema 2 del examen."""
 
 import os
 import sys
@@ -44,11 +44,11 @@ class Replicas(unittest.TestCase):
             ocupado = sum(f.stat().st_size for f in (tmp / "cluster").rglob("*.blk*"))
             self.assertEqual(ocupado, 600 * 1024 * 3)
 
-            # Con 2 maquinas apagadas (de 4, con 3 copias) siempre se puede recomponer
+            # Con 2 máquinas apagadas (de 4, con 3 copias) siempre se puede recomponer
             salida = bloques.recomponer(tmp / "cluster", tmp / "r.bin", apagados={0, 1})
             self.assertEqual(salida.read_bytes(), original.read_bytes())
 
-            # Con 3 apagadas algun bloque se pierde
+            # Con 3 apagadas algún bloque se pierde
             with self.assertRaises(bloques.BloquePerdido):
                 bloques.recomponer(tmp / "cluster", tmp / "r.bin", apagados={0, 1, 2})
 
